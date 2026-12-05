@@ -58,20 +58,14 @@
       "sourceLayout": "source",
       "expectedVersion": "0.4.0-29",
       "sourcePaths": [
-        "native",
-        "qml",
-        "defaults",
-        "data",
-        "plasmoids",
-        "themes",
-        "tools",
-        "assets/fonts",
-        "assets/wallpapers",
-        "assets/icons/meoarch-logo.svg",
-        "assets/licenses",
-        "LICENSE",
-        "THIRD_PARTY_NOTICES.md",
-        "translations"
+        "themes/color-schemes",
+        "themes/desktoptheme/MeoDark",
+        "themes/desktoptheme/MeoLight",
+        "themes/input-method/fcitx5/MeoInputMethod-Dark",
+        "themes/input-method/fcitx5/MeoInputMethod-Light",
+        "themes/input-method/ibus",
+        "themes/look-and-feel/org.meo.desktop",
+        "themes/shells/org.meo.shell"
       ]
     },
     "meo-kde-runtime": {
