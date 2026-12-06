@@ -56,43 +56,7 @@ GitHub `release` Environment. Install and authenticate `gh` first when needed:
 gh auth login
 ```
 
-The October Beta component refresh is pinned in
-[`manifests/beta/2026.10-beta.1.json`](manifests/beta/2026.10-beta.1.json).
-It updates shared UI, desktop/runtime, icons, login, Account and Settings, adds
-Icon Studio, Meo AI and Repair publication inputs, and retains the existing
-immutable OmniStore bundle. Publish one Beta candidate at a time, with MeoUI
-and icons before desktop/applications, and Account/Icon Studio before Settings.
-The native AI package includes the inherited compatibility engine and disabled
-user services; it does not ship cloud credentials or enable provider/system
-access. Build/install checks do not certify real Plasma/PAM or provider use.
-After publication, dispatch `repository-smoke.yml` with channel `beta`, the
-October manifest, and candidate `all` to install the complete application graph
-from the signed public repositories and verify exact versions plus offscreen
-Settings, Welcome, AI, Repair and OmniStore checks. Desktop supplies the
-standalone runtime in this graph; the separate runtime candidate is verified
-by its own release run. This check runs only in a disposable Arch container.
-
-The previous complete prerelease train is pinned in
-[`manifests/beta/2026.09-beta.7.json`](manifests/beta/2026.09-beta.7.json); it
-records every component's owning GitHub repository, immutable release tag,
-commit, package version, source URL, and SHA-256.
-The sparse [Beta 8 application update](manifests/beta/2026.09-beta.8.json)
-pins new MeoUI, Account and native OmniStore releases with immutable tags,
-commits, package versions, source URLs and verified checksums. Publish only
-`meoui-qml`, `meo-account` and `omnistore-bin`, with both dependency packages
-available before OmniStore. Other component entries retain frozen Beta 7
-provenance; this update does not claim a new complete desktop or ISO train.
-Preparation records in `manifests/pending/` track reviewed component commits
-and remaining integration/release work. The Release Center displays these
-separately from publishable manifests; they are never workflow inputs.
-A reviewed commit is a source checkpoint, not a published tag or
-proof of complete runtime acceptance. After integration, replace checkpoints
-with the final commits and create the channel manifest from verified releases.
-Beta 8 is a stabilization train: compatibility, accessibility, failure-state,
-packaging, and verification fixes are accepted with the first Stable train as
-the acceptance target; unrelated feature expansion is deferred.
-The current Stable system-migration train is pinned in
-[`manifests/stable/2026.09.2.json`](manifests/stable/2026.09.2.json).
+See `manifests/stable/` and `manifests/beta/` for the current pinned release manifests (for example `manifests/stable/2026.12.1.json` and `manifests/beta/2026.12-beta.1.json`). Publish one candidate at a time via `python tools/release_center.py` -> `release.yml`, with `meoui-qml` and icons before desktop/applications, and `meo-account` / `meo-icon-studio` before `meo-settings`. After publication, dispatch `repository-smoke.yml` to verify installation in a disposable Arch container.
 
 ## Package-source boundary
 
