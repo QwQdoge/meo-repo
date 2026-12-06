@@ -88,8 +88,20 @@ case "$command" in
     [ "$#" -eq 2 ] || { echo "omnistore-apps $command requires APP_ID SOURCE" >&2; exit 64; }
     exec /usr/lib/omnistore/backends/python_server --app-action "$command" --app-id "$1" --source "$2" --json
     ;;
+  preferences)
+    [ "$#" -eq 0 ] || { echo "omnistore-apps preferences takes no arguments" >&2; exit 64; }
+    exec /usr/lib/omnistore/backends/python_server --app-preferences --json
+    ;;
+  set-preferences)
+    [ "$#" -eq 1 ] || { echo "omnistore-apps set-preferences requires one JSON object" >&2; exit 64; }
+    exec /usr/lib/omnistore/backends/python_server --set-app-preferences "$1" --json
+    ;;
+  trim-cache)
+    [ "$#" -eq 0 ] || { echo "omnistore-apps trim-cache takes no arguments" >&2; exit 64; }
+    exec /usr/lib/omnistore/backends/python_server --trim-app-caches --json
+    ;;
   *)
-    echo "usage: omnistore-apps export | {clear-cache|reset-settings|clear-data|uninstall} APP_ID SOURCE" >&2
+    echo "usage: omnistore-apps export | preferences | set-preferences JSON | trim-cache | {clear-cache|reset-settings|clear-data|uninstall} APP_ID SOURCE" >&2
     exit 64
     ;;
 esac
@@ -150,6 +162,10 @@ EOF
 
   install -Dm644 "$srcdir/release_bundle/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  if [ -f "$srcdir/release_bundle/THIRD_PARTY_NOTICES.md" ]; then
+    install -Dm644 "$srcdir/release_bundle/THIRD_PARTY_NOTICES.md" \
+      "$pkgdir/usr/share/licenses/$pkgname/THIRD_PARTY_NOTICES.md"
+  fi
   install -Dm644 "$srcdir/org.meo.OmniStore.json" \
     "$pkgdir/usr/share/meo-account/clients/org.meo.OmniStore.json"
 
