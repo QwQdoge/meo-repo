@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "release": "2026.12-beta.2",
+  "generation": "2026.09",
+  "architecture": "x86_64",
+  "profile": "recommended",
+  "components": {
+    "meoui-qml": {
+      "repository": "QwQdoge/MeoUI",
+      "tag": "v1.0.4-beta.12",
+      "commit": "c3c1e441c4a5082cf6dc6f56c51bf8ceaf83bda7",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/MeoUI/tar.gz/c3c1e441c4a5082cf6dc6f56c51bf8ceaf83bda7",
+      "sourceSha256": "464a9d54b2bba2f511e0a32897f4ecb9a30acb2c9d8ea36a84e309ef4899c677",
+      "sourceDateEpoch": 1794994563,
+      "sourceLayout": "source",
+      "expectedVersion": "1.0.4beta3-8"
+    },
+    "meo-ai": {
+      "repository": "QwQdoge/meo-ai",
+      "tag": "v0.1.0-beta.17",
+      "commit": "ef520c6fa4fe3c595e6d58ed5b3408ebddc9b765",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/meo-ai/tar.gz/ef520c6fa4fe3c595e6d58ed5b3408ebddc9b765",
+      "sourceSha256": "9b68ce14977195f48381a806c9643e3a1b51ab25927a61b158b6a014b650b2e4",
+      "sourceDateEpoch": 1794996314,
+      "sourceLayout": "source",
+      "expectedVersion": "0.1.0beta17-1"
+    },
+    "meo-icons": {
+      "repository": "QwQdoge/meo-kde",
+      "tag": "v0.4.0-beta.4",
+      "commit": "3663bfdbc62c041727b9379ba5a34829a1763328",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/meo-kde/tar.gz/3663bfdbc62c041727b9379ba5a34829a1763328",
+      "sourceSha256": "c1e543ae72968283ce06c6eaf813f9d5db516bb840419bd99858523142c6a982",
+      "sourceDateEpoch": 1791592009,
+      "sourceLayout": "source",
+      "expectedVersion": "0.4.0-5",
+      "sourcePaths": [
+        "themes/icons"
+      ]
+    },
+    "meo-plasma-login-manager": {
+      "repository": "QwQdoge/meo-login-manager",
+      "tag": "v6.8.1-meo-beta.1",
+      "commit": "59d689c0008bbb7efe2846d869657c004a5fb679",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/meo-login-manager/tar.gz/59d689c0008bbb7efe2846d869657c004a5fb679",
+      "sourceSha256": "dfbb699f3fb9d63310d84bbe5f35e4ad18332e1543dc08dae03bb7d5e79c5b68",
+      "sourceDateEpoch": 1792923657,
+      "sourceLayout": "source",
+      "expectedVersion": "6.8.1-2"
+    },
+    "meo-desktop": {
+      "repository": "QwQdoge/meo-kde",
+      "tag": "v0.4.0-beta.22",
+      "commit": "b1d636279fead0a23dd1733d2337785e5556c8b6",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/meo-kde/tar.gz/b1d636279fead0a23dd1733d2337785e5556c8b6",
+      "sourceSha256": "4c0290e9d41926cc2a4db269b0269165eec954f25cc08bc49f569281c1783c20",
+      "sourceDateEpoch": 1796656546,
+      "sourceLayout": "source",
+      "expectedVersion": "0.4.0-30",
+      "sourcePaths": [
+        "native",
+        "qml",
+        "defaults",
+        "data",
+        "plasmoids",
+        "tools",
+        "assets/fonts",
+        "assets/wallpapers",
+        "assets/icons/meoarch-logo.svg",
+        "assets/licenses",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "translations",
+        "themes/color-schemes",
+        "themes/desktoptheme/MeoDark",
+        "themes/desktoptheme/MeoLight",
+        "themes/input-method/fcitx5/MeoInputMethod-Dark",
+        "themes/input-method/fcitx5/MeoInputMethod-Light",
+        "themes/input-method/ibus",
+        "themes/look-and-feel/org.meo.desktop",
+        "themes/shells/org.meo.shell"
+      ]
+    },
+    "meo-kde-runtime": {
+      "repository": "QwQdoge/meo-kde",
+      "tag": "v0.4.0-beta.22",
+      "commit": "b1d636279fead0a23dd1733d2337785e5556c8b6",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/meo-kde/tar.gz/b1d636279fead0a23dd1733d2337785e5556c8b6",
+      "sourceSha256": "4c0290e9d41926cc2a4db269b0269165eec954f25cc08bc49f569281c1783c20",
+      "sourceDateEpoch": 1796656546,
+      "sourceLayout": "source",
+      "expectedVersion": "0.4.0beta3-10",
+      "sourcePaths": [
+        "native/system",
+        "native/dynamic-color",
+        "native/third_party/material-color-utilities",
+        "qml/MeoKDE",
+        "assets/licenses",
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md",
+        "native/translations",
+        "translations",
+        "data",
+        "defaults"
+      ]
+    },
+    "meo-account": {
+      "repository": "QwQdoge/MeoArch-account",
+      "tag": "v0.1.0-beta.9",
+      "commit": "8db83de3edef521825ebd3d6770021c1190de7c0",
+      "sourceUrl": "ssh://git@github.com/QwQdoge/MeoArch-account.git",
+      "sourceSha256": "80b6ff587619e30643e2ac44dfdde1372de2818874a6915f7c75ded66f1964a6",
+      "sourceDateEpoch": 1794996106,
+      "sourceLayout": "source",
+      "sourceTransport": "git-ssh",
+      "expectedVersion": "0.1.0-13"
+    },
+    "meo-icon-studio": {
+      "repository": "QwQdoge/meo-kde",
+      "tag": "v0.4.0-beta.4",
+      "commit": "3663bfdbc62c041727b9379ba5a34829a1763328",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/meo-kde/tar.gz/3663bfdbc62c041727b9379ba5a34829a1763328",
+      "sourceSha256": "c1e543ae72968283ce06c6eaf813f9d5db516bb840419bd99858523142c6a982",
+      "sourceDateEpoch": 1791592009,
+      "sourceLayout": "source",
+      "expectedVersion": "0.1.0-2",
+      "sourcePaths": [
+        "tools/icons",
+        "assets/icons/application-identities",
+        "LICENSE"
+      ]
+    },
+    "meo-settings": {
+      "repository": "QwQdoge/MeoSettings",
+      "tag": "v0.2.0-beta.14",
+      "commit": "c197f819835a751e2aa1f52b27139f6bd31a42be",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/MeoSettings/tar.gz/c197f819835a751e2aa1f52b27139f6bd31a42be",
+      "sourceSha256": "d23b8bdc68e4fda84586441439f3c64248221eaaa905fd11e5fb019beac6bb5b",
+      "sourceDateEpoch": 1796656546,
+      "sourceLayout": "source",
+      "expectedVersion": "0.2.0beta5-11"
+    },
+    "omnistore-bin": {
+      "repository": "QwQdoge/OmniStore",
+      "tag": "v0.1.5-beta.3",
+      "commit": "7b8c007ee37f87b5c9555b4bcd97dac68bea3b41",
+      "expectedVersion": "0.1.5beta3-1",
+      "sourceUrl": "https://github.com/QwQdoge/OmniStore/releases/download/v0.1.5-beta.3/omnistore-linux-x64.tar.gz",
+      "sourceSha256": "5b5d56c84114dc9926be1fe464dae30d3b7db0a9e11090041c4b5c62aace6330",
+      "sourceDateEpoch": 1796656546,
+      "sourceLayout": "release-bundle",
+      "verifierUrl": "https://raw.githubusercontent.com/QwQdoge/OmniStore/7b8c007ee37f87b5c9555b4bcd97dac68bea3b41/verify_release_exporter_contract.py",
+      "verifierSha256": "d4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773",
+      "buildInputs": {
+        "meouiCommit": "c3c1e441c4a5082cf6dc6f56c51bf8ceaf83bda7"
+      }
+    },
+    "meo-repair": {
+      "repository": "QwQdoge/MeoArch-os-workspace",
+      "tag": "v2026.11-beta.2",
+      "commit": "7114e550d2562215f1c4cec5ca4542b92a1d7a93",
+      "sourceUrl": "https://codeload.github.com/QwQdoge/MeoArch-os-workspace/tar.gz/7114e550d2562215f1c4cec5ca4542b92a1d7a93",
+      "sourceSha256": "1b434855768689b592f317a6365d6c53ec92fb6c7e2131572da175b27c9364e0",
+      "sourceDateEpoch": 1794994588,
+      "sourceLayout": "source",
+      "expectedVersion": "0.1.0-4",
+      "sourcePaths": [
+        "repair",
+        "installer/app",
+        "LICENSE"
+      ]
+    },
+    "bottles": {
+      "repository": "bottlesdevs/Bottles",
+      "tag": "67.7",
+      "commit": "1b16c736a8adb9c0e7827f82a8290da15407cd9e",
+      "sourceUrl": "https://codeload.github.com/bottlesdevs/Bottles/tar.gz/1b16c736a8adb9c0e7827f82a8290da15407cd9e",
+      "sourceSha256": "15d90f59efd2442b0658cb4c0d7d655e42371d8cfc8b9392b9a249b5ab852346",
+      "sourceDateEpoch": 1794930709,
+      "sourceLayout": "source",
+      "expectedVersion": "67.7-1"
+    }
+  },
+  "description": "Beta 2026.12-beta.1: Settings page tint and first-launch Meo Plasma panel initialization."
+}
