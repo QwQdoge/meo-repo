@@ -149,6 +149,7 @@ package() {
   for unit in \
       meo-dynamic-colors.path meo-dynamic-colors.service \
       meo-session-dynamic-colors.path meo-session-dynamic-colors.service \
+      meo-theme-auto.service meo-theme-auto.timer \
       meo-weather-refresh.service meo-weather-refresh.timer; do
     install -Dm644 "$source/defaults/systemd/$unit" "$pkgdir/usr/lib/systemd/user/$unit"
   done
