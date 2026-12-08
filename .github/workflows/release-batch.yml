@@ -1,0 +1,89 @@
+name: MeoArch batch release
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel (beta or stable)
+        required: true
+        default: beta
+        type: choice
+        options: [beta, stable]
+      manifest:
+        description: Reviewed manifest path (e.g. manifests/beta/2026.12-beta.2.json)
+        required: true
+        type: string
+      candidates:
+        description: Comma-separated package candidates to dispatch sequentially (e.g. meo-kde-runtime,meo-desktop)
+        required: true
+        type: string
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch-sequentially:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate manifest before dispatching
+        env:
+          RELEASE_MANIFEST: ${{ inputs.manifest }}
+          RELEASE_CHANNEL: ${{ inputs.channel }}
+        run: python3 scripts/validate_manifest.py "$RELEASE_MANIFEST" --channel "$RELEASE_CHANNEL"
+      - name: Dispatch candidates sequentially without concurrency cancellation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CHANNEL: ${{ inputs.channel }}
+          MANIFEST: ${{ inputs.manifest }}
+          CANDIDATES: ${{ inputs.candidates }}
+        run: |
+          set -euo pipefail
+          IFS=',' read -ra items <<<"$CANDIDATES"
+          for raw in "${items[@]}"; do
+            pkg="$(echo "$raw" | xargs)"
+            [ -n "$pkg" ] || continue
+            echo "=== Dispatching $pkg ($CHANNEL / $MANIFEST) ==="
+            before_id="$(gh api "repos/$REPO/actions/workflows/release.yml/runs?per_page=1" --jq '.workflow_runs[0].id // 0')"
+            gh workflow run release.yml -R "$REPO" \
+              -f "channel=$CHANNEL" \
+              -f "manifest=$MANIFEST" \
+              -f "candidate=$pkg"
+
+            run_id=""
+            for _ in $(seq 1 30); do
+              sleep 3
+              cand_id="$(gh api "repos/$REPO/actions/workflows/release.yml/runs?per_page=1" --jq '.workflow_runs[0].id // 0')"
+              if [ "$cand_id" != "$before_id" ] && [ "$cand_id" != "0" ]; then
+                run_id="$cand_id"
+                break
+              fi
+            done
+            if [ -z "$run_id" ]; then
+              echo "Failed to detect newly dispatched run for $pkg" >&2
+              exit 1
+            fi
+            echo "Detected run $run_id for $pkg: https://github.com/$REPO/actions/runs/$run_id"
+
+            # Wait until this run leaves queued/in_progress (e.g. waiting for release approval or completed)
+            # so the next candidate does not get dropped by the concurrency queue.
+            while true; do
+              state="$(gh api "repos/$REPO/actions/runs/$run_id" --jq '[.status, (.conclusion // "")] | join(":")')"
+              echo "[$pkg] run $run_id -> $state"
+              case "$state" in
+                completed:success)
+                  break
+                  ;;
+                completed:*)
+                  echo "Run $run_id for $pkg ended with $state" >&2
+                  exit 1
+                  ;;
+                waiting:*)
+                  echo "Run $run_id for $pkg is waiting on release approval; waiting for approval/completion before next candidate..."
+                  ;;
+              esac
+              sleep 20
+            done
+          done
