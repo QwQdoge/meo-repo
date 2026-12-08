@@ -142,14 +142,14 @@
     },
     "omnistore-bin": {
       "repository": "QwQdoge/OmniStore",
-      "tag": "v0.1.5-beta.3",
-      "commit": "7b8c007ee37f87b5c9555b4bcd97dac68bea3b41",
-      "expectedVersion": "0.1.5beta3-1",
-      "sourceUrl": "https://github.com/QwQdoge/OmniStore/releases/download/v0.1.5-beta.3/omnistore-linux-x64.tar.gz",
-      "sourceSha256": "5b5d56c84114dc9926be1fe464dae30d3b7db0a9e11090041c4b5c62aace6330",
-      "sourceDateEpoch": 1796656546,
+      "tag": "v0.1.5-beta.4",
+      "commit": "519b0bf3f09891587a9389f925ddf991e6bd7ab4",
+      "expectedVersion": "0.1.5beta4-1",
+      "sourceUrl": "https://github.com/QwQdoge/OmniStore/releases/download/v0.1.5-beta.4/omnistore-linux-x64.tar.gz",
+      "sourceSha256": "6f0c4437b4f72bd3ea3c83cc38587fe9cfa33b74e3d0c4b274a736e4d6c45a09",
+      "sourceDateEpoch": 1796721963,
       "sourceLayout": "release-bundle",
-      "verifierUrl": "https://raw.githubusercontent.com/QwQdoge/OmniStore/7b8c007ee37f87b5c9555b4bcd97dac68bea3b41/verify_release_exporter_contract.py",
+      "verifierUrl": "https://raw.githubusercontent.com/QwQdoge/OmniStore/519b0bf3f09891587a9389f925ddf991e6bd7ab4/verify_release_exporter_contract.py",
       "verifierSha256": "d4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773",
       "buildInputs": {
         "meouiCommit": "c3c1e441c4a5082cf6dc6f56c51bf8ceaf83bda7"
