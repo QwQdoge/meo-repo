@@ -126,7 +126,7 @@
       "sourceSha256": "1d4f51a74fe55ccbad629dfe16555bebcbff38a9ee6436b1e5a44d2fa9222eea",
       "sourceDateEpoch": 1796721963,
       "sourceLayout": "release-bundle",
-      "verifierUrl": "https://raw.githubusercontent.com/QwQdoge/OmniStore/6df31d0b34b2901d14ae13f1a3929e7abe2a1e3e/verify_release_exporter_contract.py",
+      "verifierUrl": "https://raw.githubusercontent.com/QwQdoge/OmniStore/519b0bf3f09891587a9389f925ddf991e6bd7ab4/verify_release_exporter_contract.py",
       "verifierSha256": "d4b7694e512898a32907be3a4fdf76ffba994b001ae2c957c0533b31b59c0773",
       "buildInputs": {
         "meouiCommit": "c3c1e441c4a5082cf6dc6f56c51bf8ceaf83bda7"
