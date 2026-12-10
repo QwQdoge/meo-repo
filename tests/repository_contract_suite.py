@@ -148,7 +148,7 @@ class RepositoryContractTests(unittest.TestCase):
     def test_desktop_replaces_the_legacy_runtime_during_sysupgrade(self):
         desktop = (ROOT / "packages/meo-desktop/PKGBUILD").read_text()
         install_script = (ROOT / "packages/meo-desktop/meo-desktop.install").read_text()
-        self.assertIn("provides=('meo-kde-runtime=0.4.0')", desktop)
+        self.assertIn("provides=('meo-kde-runtime=0.5.0')", desktop)
         self.assertIn("conflicts=('meo-kde-runtime')", desktop)
         self.assertIn("replaces=('meo-kde-runtime')", desktop)
         self.assertIn("install=meo-desktop.install", desktop)

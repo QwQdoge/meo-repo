@@ -1,6 +1,6 @@
 pkgname=meo-desktop
-pkgver=0.4.0
-pkgrel=30
+pkgver=0.5.0
+pkgrel=1
 pkgdesc="Meo Desktop integration for MeoArch, powered by KDE Plasma"
 arch=('x86_64')
 url='https://github.com/QwQdoge/meo-kde'
@@ -22,7 +22,7 @@ optdepends=('meo-plasma-login-manager: MeoArch login experience; the Meo session
             'prelockd: optional bounded desktop memory locking (disabled by default)'
             'fcitx5-configtool: advanced Fcitx configuration fallback')
 options=('!debug')
-provides=('meo-kde-runtime=0.4.0')
+provides=('meo-kde-runtime=0.5.0')
 conflicts=('meo-kde-runtime')
 replaces=('meo-kde-runtime')
 install=meo-desktop.install
