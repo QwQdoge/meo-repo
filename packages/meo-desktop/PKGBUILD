@@ -137,9 +137,24 @@ package() {
     fi
   done
 
-  # os-release is target branding, not an overwrite of Arch filesystem's
-  # package-owned symlink. The Installer applies this packaged template.
+  # os-release, lsb-release, issue, and fastfetch branding are target templates,
+  # not an overwrite of Arch filesystem's package-owned files. The Installer
+  # applies these packaged templates on MeoArch targets.
   install -Dm644 "$source/defaults/system/os-release" "$pkgdir/usr/share/meo-desktop/os-release"
+  local system_template
+  for system_template in lsb-release issue; do
+    if [ -f "$source/defaults/system/$system_template" ]; then
+      install -Dm644 "$source/defaults/system/$system_template" \
+        "$pkgdir/usr/share/meo-desktop/$system_template"
+    fi
+  done
+  local fastfetch_asset
+  for fastfetch_asset in config.jsonc logo.txt; do
+    if [ -f "$source/defaults/fastfetch/$fastfetch_asset" ]; then
+      install -Dm644 "$source/defaults/fastfetch/$fastfetch_asset" \
+        "$pkgdir/usr/share/meo-desktop/fastfetch/$fastfetch_asset"
+    fi
+  done
 
   install -d "$pkgdir/usr/share/fcitx5/themes"
   cp -a "$source/themes/input-method/fcitx5/MeoInputMethod-Light" "$source/themes/input-method/fcitx5/MeoInputMethod-Dark" "$pkgdir/usr/share/fcitx5/themes/"
