@@ -1,5 +1,5 @@
 pkgname=meo-kde-runtime
-pkgver=0.5.1beta3
+pkgver=0.5.1beta4
 pkgrel=1
 pkgdesc="Minimal Meo KDE runtime bridge for Meo applications"
 arch=('x86_64')
