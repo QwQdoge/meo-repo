@@ -5,7 +5,7 @@ pkgdesc="Meo Desktop integration for MeoArch, powered by KDE Plasma"
 arch=('x86_64')
 url='https://github.com/QwQdoge/meo-kde'
 license=('GPL-3.0-or-later' 'GPL-2.0-or-later' 'MIT' 'Apache-2.0' 'OFL-1.1')
-depends=('meoui-qml>=1.0.4beta1' 'meo-icons>=0.4.0' 'vimix-cursors' 'plasma-desktop' 'plasma-workspace>=6.8'
+depends=('meoui-qml>=1.0.4beta1' 'meo-icons>=0.4.0' 'plasma-desktop' 'plasma-workspace>=6.8'
          'plasma-nm' 'plasma-pa' 'powerdevil' 'bluedevil' 'systemsettings' 'dolphin'
          'konsole' 'breeze' 'kwallet-pam' 'polkit-kde-agent' 'networkmanager-qt' 'bluez-qt'
          'solid' 'pulseaudio-qt' 'kguiaddons' 'kwindowsystem' 'kconfig' 'kirigami'
@@ -83,6 +83,13 @@ package() {
         cp -a "$source/themes/kwin/effects/$kwin_effect" "$pkgdir/usr/share/kwin/effects/"
     done
   fi
+  if [ -d "$source/themes/cursors" ]; then
+    install -d "$pkgdir/usr/share/icons"
+    for cursor_theme in Fluent-cursors Fluent-dark-cursors; do
+      [ ! -d "$source/themes/cursors/$cursor_theme" ] || \
+        cp -a "$source/themes/cursors/$cursor_theme" "$pkgdir/usr/share/icons/"
+    done
+  fi
   install -m644 "$source"/assets/fonts/*.ttf "$pkgdir/usr/share/fonts/meo/"
   install -Dm644 "$source/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
@@ -105,6 +112,8 @@ package() {
   install -Dm644 "$source/assets/icons/meoarch-logo.svg" "$pkgdir/usr/share/pixmaps/meoarch-logo.svg"
   install -Dm644 "$source/assets/icons/meoarch-logo.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/meoarch-logo.svg"
   install -Dm755 "$source/tools/theme/apply-meo-mode.sh" "$pkgdir/usr/bin/meo-theme-mode"
+  [ ! -f "$source/tools/theme/meo-cursor-accent.py" ] || \
+    install -Dm755 "$source/tools/theme/meo-cursor-accent.py" "$pkgdir/usr/bin/meo-cursor-accent"
   install -Dm755 "$source/tools/theme/apply-meo-desktop.sh" "$pkgdir/usr/bin/meo-desktop-apply"
   install -Dm755 "$source/tools/shell/apply-meo-panel-layout.sh" "$pkgdir/usr/bin/meo-desktop-layout"
   install -Dm755 "$source/tools/input-method/meo-input-method.sh" "$pkgdir/usr/bin/meo-input-method"
