@@ -5,7 +5,7 @@ pkgdesc="Meo Desktop integration for MeoArch, powered by KDE Plasma"
 arch=('x86_64')
 url='https://github.com/QwQdoge/meo-kde'
 license=('GPL-3.0-or-later' 'GPL-2.0-or-later' 'MIT' 'Apache-2.0' 'OFL-1.1')
-depends=('meoui-qml>=1.0.4beta1' 'meo-icons>=0.4.0' 'plasma-desktop' 'plasma-workspace>=6.8'
+depends=('meoui-qml>=1.0.4beta1' 'meo-icons>=0.4.0' 'vimix-cursors' 'plasma-desktop' 'plasma-workspace>=6.8'
          'plasma-nm' 'plasma-pa' 'powerdevil' 'bluedevil' 'systemsettings' 'dolphin'
          'konsole' 'breeze' 'kwallet-pam' 'polkit-kde-agent' 'networkmanager-qt' 'bluez-qt'
          'solid' 'pulseaudio-qt' 'kguiaddons' 'kwindowsystem' 'kconfig' 'kirigami'
@@ -120,6 +120,10 @@ package() {
   if [ -f "$source/defaults/kde/kglobalshortcutsrc" ]; then
     install -Dm644 "$source/defaults/kde/kglobalshortcutsrc" \
       "$pkgdir/usr/share/meo-desktop/session-defaults/kglobalshortcutsrc"
+  fi
+  if [ -f "$source/defaults/kde/kcminputrc" ]; then
+    install -Dm644 "$source/defaults/kde/kcminputrc" \
+      "$pkgdir/usr/share/meo-desktop/session-defaults/kcminputrc"
   fi
   if [ -f "$source/defaults/kde/klaunchrc" ]; then
     install -Dm644 "$source/defaults/kde/klaunchrc" \
