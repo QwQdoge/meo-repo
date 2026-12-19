@@ -76,6 +76,13 @@ package() {
       cp -a "$source/plasmoids/$plasmoid" "$pkgdir/usr/share/plasma/plasmoids/"
   done
   install -m644 "$source"/themes/color-schemes/*.colors "$pkgdir/usr/share/color-schemes/"
+  if [ -d "$source/themes/kwin/effects" ]; then
+    install -d "$pkgdir/usr/share/kwin/effects"
+    for kwin_effect in meo_pop meo_minimize; do
+      [ ! -d "$source/themes/kwin/effects/$kwin_effect" ] || \
+        cp -a "$source/themes/kwin/effects/$kwin_effect" "$pkgdir/usr/share/kwin/effects/"
+    done
+  fi
   install -m644 "$source"/assets/fonts/*.ttf "$pkgdir/usr/share/fonts/meo/"
   install -Dm644 "$source/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
@@ -113,6 +120,10 @@ package() {
   if [ -f "$source/defaults/kde/kglobalshortcutsrc" ]; then
     install -Dm644 "$source/defaults/kde/kglobalshortcutsrc" \
       "$pkgdir/usr/share/meo-desktop/session-defaults/kglobalshortcutsrc"
+  fi
+  if [ -f "$source/defaults/kde/klaunchrc" ]; then
+    install -Dm644 "$source/defaults/kde/klaunchrc" \
+      "$pkgdir/usr/share/meo-desktop/session-defaults/klaunchrc"
   fi
   install -Dm644 "$source/defaults/kwin/kwinrc" \
     "$pkgdir/usr/share/meo-desktop/session-defaults/kwinrc"
