@@ -1,0 +1,17 @@
+pkgname=meo-config-schemas
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Declarative meo-config/v1 configuration schemas for Meo Settings"
+arch=('any')
+url='https://github.com/QwQdoge/meo-config-schemas'
+license=('MIT')
+depends=()
+source=()
+sha256sums=()
+
+package() {
+  install -d "$pkgdir/usr/share/meo-settings/configs"
+  install -m644 "$srcdir/source"/schemas/*.json "$pkgdir/usr/share/meo-settings/configs/"
+  install -Dm644 "$srcdir/source/SCHEMA.md" "$pkgdir/usr/share/doc/$pkgname/SCHEMA.md"
+  install -Dm644 "$srcdir/source/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
