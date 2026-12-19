@@ -59,7 +59,7 @@ PY
     channel_package=meo-channel-stable
     ;;
   beta)
-    case "$candidate" in all|meoui-qml|meo-icons|meo-plasma-login-manager|meo-desktop|meo-kde-runtime|meo-account|meo-icon-studio|meo-settings|omnistore-bin|meo-ai|meo-repair|bottles) ;; *) echo "Invalid beta candidate" >&2; exit 2;; esac
+    case "$candidate" in all|meoui-qml|meo-icons|meo-plasma-login-manager|meo-desktop|meo-kde-runtime|meo-account|meo-icon-studio|meo-settings|meo-config-schemas|omnistore-bin|meo-ai|meo-repair|bottles) ;; *) echo "Invalid beta candidate" >&2; exit 2;; esac
     repositories=$'[meo-beta]\nSigLevel = Required TrustedOnly\nServer = https://packages.meoarch.org/meo-beta/os/x86_64\n\n[meo]\nSigLevel = Required TrustedOnly\nServer = https://packages.meoarch.org/meo/os/x86_64'
     packages=("$candidate")
     if [ "$candidate" = all ]; then
