@@ -52,8 +52,21 @@ LOCAL_REPO_DIR="/var/cache/meo-dev/os/x86_64"
 REPO_CACHE="$CACHE_ROOT/meo-repo"
 BUILD_ROOT="$CACHE_ROOT/build"
 
+# Ensure base build tools exist before cloning meo-repo or building
+for cmd in git makepkg repo-add; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "Installing missing build prerequisites (base-devel git)..."
+    sudo pacman -S --needed --noconfirm base-devel git
+    break
+  fi
+done
+
 # Locate or refresh meo-repo recipes
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" 2>/dev/null && pwd -P || true)"
+SCRIPT_PATH="${BASH_SOURCE[0]:-}"
+SCRIPT_DIR=""
+if [ -n "$SCRIPT_PATH" ] && [ -f "$SCRIPT_PATH" ]; then
+  SCRIPT_DIR="$(cd -- "$(dirname -- "$SCRIPT_PATH")" 2>/dev/null && pwd -P || true)"
+fi
 if [ -n "$SCRIPT_DIR" ] && [ -f "$SCRIPT_DIR/../ci/build-dev.sh" ]; then
   MEO_REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd -P)"
 else
@@ -66,15 +79,6 @@ else
   fi
   MEO_REPO_ROOT="$REPO_CACHE"
 fi
-
-# Ensure base build tools exist
-for cmd in git makepkg repo-add; do
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "Installing missing build prerequisites (base-devel git)..."
-    sudo pacman -S --needed --noconfirm base-devel git
-    break
-  fi
-done
 
 # Ensure local [meo-dev-local] pacman repo directory exists
 sudo install -d -m755 "$LOCAL_REPO_DIR"
