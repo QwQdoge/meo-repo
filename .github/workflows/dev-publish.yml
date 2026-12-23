@@ -1,0 +1,75 @@
+name: MeoArch Dev Channel Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: Component to build directly from upstream main and publish to [meo-dev]
+        required: true
+        type: choice
+        options:
+          - meo-desktop
+          - meoui-qml
+          - meo-icons
+          - meo-icon-studio
+          - meo-plasma-login-manager
+          - meo-settings
+          - meo-config-schemas
+          - meo-ai
+          - meo-repair
+          - meo-channel-dev
+      ref:
+        description: Upstream branch or tag to build (defaults to main)
+        required: false
+        default: main
+        type: string
+  repository_dispatch:
+    types: [meo-dev-build]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish-dev:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    environment: release
+    concurrency:
+      group: meo-dev-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepare Arch builder and publication tooling
+        run: |
+          pacman -Syu --noconfirm --needed python curl git sudo gnupg jq aws-cli pacman-contrib
+          useradd --create-home builder
+          printf 'builder ALL=(ALL:ALL) NOPASSWD: /usr/bin/pacman\n' >/etc/sudoers.d/meo-builder
+          chmod 0440 /etc/sudoers.d/meo-builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+      - name: Configure [meo-beta] and [meo] dependency repositories
+        run: ci/configure-build-repositories.sh beta
+      - name: Build dev package from upstream main
+        env:
+          DEV_COMPONENT: ${{ inputs.component || github.event.client_payload.component }}
+          DEV_REF: ${{ inputs.ref || github.event.client_payload.ref || 'main' }}
+        run: |
+          test -n "$DEV_COMPONENT"
+          sudo -u builder bash ci/build-dev.sh "$DEV_COMPONENT" "$GITHUB_WORKSPACE/dev-output" "$DEV_REF"
+      - name: Import revocable CI signing subkey
+        env:
+          MEO_GPG_SIGNING_SUBKEY_B64: ${{ secrets.MEO_GPG_SIGNING_SUBKEY_B64 }}
+        run: |
+          set +x
+          test -n "$MEO_GPG_SIGNING_SUBKEY_B64"
+          printf '%s' "$MEO_GPG_SIGNING_SUBKEY_B64" | base64 --decode | gpg --batch --import
+      - name: Sign and publish to [meo-dev]
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MEO_SIGNING_KEY_FINGERPRINT: ${{ secrets.MEO_SIGNING_KEY_FINGERPRINT }}
+        run: bash ci/publish-dev.sh "$GITHUB_WORKSPACE/dev-output/packages"

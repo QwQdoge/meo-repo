@@ -1,0 +1,16 @@
+pkgname=meo-channel-dev
+pkgver=1
+pkgrel=1
+pkgdesc="Select the opt-in MeoArch dev pacman channel layered over beta and stable"
+arch=('any')
+license=('MIT')
+depends=('meo-mirrorlist')
+provides=('meo-channel')
+conflicts=('meo-channel-stable' 'meo-channel-beta')
+source=('meo-channel.conf')
+sha256sums=('9b925ab4b2f3a25148b4ba2a9c1f9294e85879b6205391456c3b7aab0ec75d8e')
+
+package() {
+  install -Dm644 "$startdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 meo-channel.conf "$pkgdir/etc/pacman.d/meo-channel.conf"
+}
