@@ -35,6 +35,13 @@ cp -a -- "$repo_root/packages/$component" "$context"
 makepkg_extra=()
 if [ -n "$upstream_repo" ]; then
   mkdir -p "$context/src"
+  # Mirror local recipe source files (e.g. meo-session.conf) into src/ since
+  # makepkg --noextract skips populating $srcdir from local source=() entries.
+  for local_item in "$context"/*; do
+    base_item="$(basename -- "$local_item")"
+    case "$base_item" in PKGBUILD|src|pkg|*.install) continue ;; esac
+    ln -sf "$local_item" "$context/src/$base_item"
+  done
   git clone --depth 1 --branch "$ref" "https://github.com/$upstream_repo.git" "$context/src/source"
   commit_ts="$(git -C "$context/src/source" log -1 --format=%ct)"
   short_sha="$(git -C "$context/src/source" rev-parse --short=7 HEAD)"
