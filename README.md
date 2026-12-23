@@ -58,6 +58,29 @@ gh auth login
 
 See `manifests/stable/` and `manifests/beta/` for the current pinned release manifests (for example `manifests/stable/2026.12.1.json` and `manifests/beta/2026.12-beta.1.json`). Publish one candidate at a time via `python tools/release_center.py` -> `release.yml`, with `meoui-qml` and icons before desktop/applications, and `meo-account` / `meo-icon-studio` before `meo-settings`. After publication, dispatch `repository-smoke.yml` to verify installation in a disposable Arch container.
 
+## Opt-in Dev Channel (`[meo-dev]`)
+
+For fast iteration without manifest ceremony or full release-train smoke gates,
+`meo-repo` provides an opt-in **`[meo-dev]`** pacman repository layered above
+`[meo-beta]` and `[meo]` (never enabled by default):
+
+- **Channel package**: `packages/meo-channel-dev` installs `/etc/pacman.d/meo-channel.conf`
+  with `[meo-dev]` → `[meo-beta]` → `[meo]`.
+- **Fast build & publish**: `.github/workflows/dev-publish.yml` (`ci/build-dev.sh`
+  + `ci/publish-dev.sh`) shallow-clones upstream `main`, assigns a monotonically
+  increasing `<base_pkgver>.dev.<commit_ts>.<short_sha>-1` version, signs the
+  package with the existing CI subkey, publishes to `meo-dev/os/x86_64/` on R2,
+  and purges the Cloudflare DB cache.
+- **Triggering**:
+  - Manual: `gh workflow run dev-publish.yml -R QwQdoge/meo-repo -f component=meo-desktop`
+  - Auto on `git push`: upstream repos (such as `QwQdoge/meo-kde`'s
+    `dispatch-meo-dev.yml`) send a `repository_dispatch` (`meo-dev-build`) when
+    `MEO_REPO_DISPATCH_TOKEN` is configured.
+- **Testing in a VM/device**: install `meo-channel-dev` (or add `[meo-dev]`
+  above `[meo-beta]` in `/etc/pacman.d/meo-channel.conf`) and run `sudo pacman -Syu`.
+  Because `[meo-dev]` is completely isolated in R2 (`meo-dev/os/x86_64/`), Stable
+  and Beta users are unaffected.
+
 ## Package-source boundary
 
 Package recipes and their package-owned files are source. The x86_64 repository

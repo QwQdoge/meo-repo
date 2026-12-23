@@ -21,6 +21,7 @@ R2 = 包和 repo DB 分发
 
 - Stable 只启用 `[meo]`。
 - Beta 必须按 `[meo-beta]`、`[meo]` 排序；Beta 是稀疏 overlay，Stable 是完整 fallback。
+- Dev（可选测试通道，默认不启用）按 `[meo-dev]`、`[meo-beta]`、`[meo]` 排序；由 `dev-publish.yml` 直接拉取上游 `main` 构建并独立发布到 R2 `meo-dev/os/x86_64/`，便于 `git push` 后直接 `pacman -Syu` 快速验证，不干扰 Stable/Beta 契约。
 - 频道由 `pacman-conf --repo-list` 的真实解析结果确定，不写客户端 preference。
 - Beta → Stable 只能降级 `meo-release` catalog 中的官方 Meo 包，禁止 `pacman -Suu`。
 - Settings 不运行 sudo、pacman 写事务或修改 pacman 配置。
@@ -47,6 +48,7 @@ meo-keyring
 meo-mirrorlist
 meo-channel-stable
 meo-channel-beta
+meo-channel-dev
 meo-release
 ```
 
@@ -230,6 +232,9 @@ meo/os/x86_64/meo.files{,.sig}
 meo-beta/os/x86_64/<candidate>.pkg.tar.zst{,.sig}
 meo-beta/os/x86_64/meo-beta.db{,.sig}
 meo-beta/os/x86_64/meo-beta.files{,.sig}
+meo-dev/os/x86_64/<dev-package>.pkg.tar.zst{,.sig}
+meo-dev/os/x86_64/meo-dev.db{,.sig}
+meo-dev/os/x86_64/meo-dev.files{,.sig}
 ```
 
 首次 Beta 初始化临时设置 protected Environment variable：
