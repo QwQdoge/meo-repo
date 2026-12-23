@@ -17,7 +17,7 @@ default_ref="main"
 case "$component" in
   meo-desktop|meo-icons|meo-icon-studio) upstream_repo="QwQdoge/meo-kde" ;;
   meoui-qml) upstream_repo="QwQdoge/MeoUI" ;;
-  meo-plasma-login-manager) upstream_repo="QwQdoge/meo-login-manager"; default_ref="meo/6.7" ;;
+  meo-plasma-login-manager) upstream_repo="QwQdoge/meo-login-manager" ;;
   meo-settings) upstream_repo="QwQdoge/MeoSettings" ;;
   meo-config-schemas) upstream_repo="QwQdoge/meo-config-schemas" ;;
   meo-ai) upstream_repo="QwQdoge/meo-ai" ;;
