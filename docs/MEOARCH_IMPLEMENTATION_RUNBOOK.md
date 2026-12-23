@@ -21,7 +21,9 @@ R2 = 包和 repo DB 分发
 
 - Stable 只启用 `[meo]`。
 - Beta 必须按 `[meo-beta]`、`[meo]` 排序；Beta 是稀疏 overlay，Stable 是完整 fallback。
-- Dev（可选测试通道，默认不启用）按 `[meo-dev]`、`[meo-beta]`、`[meo]` 排序；由 `dev-publish.yml` 直接拉取上游 `main` 构建并独立发布到 R2 `meo-dev/os/x86_64/`，便于 `git push` 后直接 `pacman -Syu` 快速验证，不干扰 Stable/Beta 契约。
+- Dev（可选测试通道，默认不启用）按 `[meo-dev]`、`[meo-beta]`、`[meo]` 排序；支持两种方式：
+  - **本地零等待构建（推荐测试）**：在测试机/VM 直接执行 `tools/meo-dev-local.sh <component>`，实时拉取上游 `main` 本地 `makepkg` 编译并写入本地 `[meo-dev-local]` pacman 仓库，无需等待云端 CI 即可直接 `pacman` 更新。
+  - **云端签名 `[meo-dev]`**：由 `dev-publish.yml` 直接拉取上游 `main` 构建并独立发布到 R2 `meo-dev/os/x86_64/`，不干扰 Stable/Beta 契约。
 - 频道由 `pacman-conf --repo-list` 的真实解析结果确定，不写客户端 preference。
 - Beta → Stable 只能降级 `meo-release` catalog 中的官方 Meo 包，禁止 `pacman -Suu`。
 - Settings 不运行 sudo、pacman 写事务或修改 pacman 配置。

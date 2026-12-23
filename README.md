@@ -58,19 +58,37 @@ gh auth login
 
 See `manifests/stable/` and `manifests/beta/` for the current pinned release manifests (for example `manifests/stable/2026.12.1.json` and `manifests/beta/2026.12-beta.1.json`). Publish one candidate at a time via `python tools/release_center.py` -> `release.yml`, with `meoui-qml` and icons before desktop/applications, and `meo-account` / `meo-icon-studio` before `meo-settings`. After publication, dispatch `repository-smoke.yml` to verify installation in a disposable Arch container.
 
-## Opt-in Dev Channel (`[meo-dev]`)
+## Opt-in Dev Channel (`[meo-dev]` & Local Zero-Wait Build)
 
-For fast iteration without manifest ceremony or full release-train smoke gates,
-`meo-repo` provides an opt-in **`[meo-dev]`** pacman repository layered above
-`[meo-beta]` and `[meo]` (never enabled by default):
+For fast iteration without manifest ceremony, full release-train smoke gates,
+or waiting for cloud CI, `meo-repo` supports two opt-in dev flows (never
+enabled by default):
+
+### 1. Local Zero-Wait Build (`tools/meo-dev-local.sh`, recommended for immediate testing)
+
+Right after merging or pushing to upstream `main`, run directly on your Arch /
+MeoArch machine or VM with zero cloud wait:
+
+```bash
+bash tools/meo-dev-local.sh meo-desktop
+# Or one-liner without cloning meo-repo first:
+curl -fsSL https://raw.githubusercontent.com/QwQdoge/meo-repo/main/tools/meo-dev-local.sh | bash -s -- meo-desktop
+```
+
+It shallow-clones upstream `main`, compiles locally with `makepkg` using
+`meo-repo`'s `PKGBUILD` recipes (monotonic version
+`<base_pkgver>.dev.<commit_ts>.<short_sha>-1`), registers a local
+`[meo-dev-local]` pacman repo (`/var/cache/meo-dev/os/x86_64`), and upgrades
+via `pacman` immediately.
+
+### 2. Signed Remote `[meo-dev]` Channel (optional)
 
 - **Channel package**: `packages/meo-channel-dev` installs `/etc/pacman.d/meo-channel.conf`
   with `[meo-dev]` → `[meo-beta]` → `[meo]`.
 - **Fast build & publish**: `.github/workflows/dev-publish.yml` (`ci/build-dev.sh`
-  + `ci/publish-dev.sh`) shallow-clones upstream `main`, assigns a monotonically
-  increasing `<base_pkgver>.dev.<commit_ts>.<short_sha>-1` version, signs the
-  package with the existing CI subkey, publishes to `meo-dev/os/x86_64/` on R2,
-  and purges the Cloudflare DB cache.
+  + `ci/publish-dev.sh`) shallow-clones upstream `main`, signs the package with
+  the existing CI subkey, publishes to `meo-dev/os/x86_64/` on R2, and purges
+  the Cloudflare DB cache.
 - **Triggering**:
   - Manual: `gh workflow run dev-publish.yml -R QwQdoge/meo-repo -f component=meo-desktop`
   - Auto on `git push`: upstream repos (such as `QwQdoge/meo-kde`'s
