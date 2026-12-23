@@ -6,17 +6,18 @@ set -euo pipefail
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 component="${1:?component name is required}"
 output="$(realpath -m -- "${2:?output directory is required}")"
-ref="${3:-main}"
+ref="${3:-}"
 
 mkdir -p "$output/contexts" "$output/packages"
 cp -- /etc/makepkg.conf "$output/makepkg.conf"
 printf '\nOPTIONS+=(\x27!debug\x27)\n' >>"$output/makepkg.conf"
 
 upstream_repo=""
+default_ref="main"
 case "$component" in
   meo-desktop|meo-icons|meo-icon-studio) upstream_repo="QwQdoge/meo-kde" ;;
   meoui-qml) upstream_repo="QwQdoge/MeoUI" ;;
-  meo-plasma-login-manager) upstream_repo="QwQdoge/meo-login-manager" ;;
+  meo-plasma-login-manager) upstream_repo="QwQdoge/meo-login-manager"; default_ref="meo/6.7" ;;
   meo-settings) upstream_repo="QwQdoge/MeoSettings" ;;
   meo-config-schemas) upstream_repo="QwQdoge/meo-config-schemas" ;;
   meo-ai) upstream_repo="QwQdoge/meo-ai" ;;
@@ -27,6 +28,7 @@ case "$component" in
     exit 2
     ;;
 esac
+[ -n "$ref" ] || ref="$default_ref"
 
 context="$output/contexts/$component"
 rm -rf -- "$context"

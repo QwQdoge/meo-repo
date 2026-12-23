@@ -16,7 +16,7 @@ if [ "$(id -u)" -eq 0 ]; then
   exit 2
 fi
 
-REF="main"
+REF=""
 SKIP_INSTALL=0
 COMPONENTS=()
 
