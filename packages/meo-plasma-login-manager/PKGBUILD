@@ -16,7 +16,7 @@ provides=('plasma-login-manager=6.8.1')
 conflicts=('plasma-login-manager')
 replaces=('plasma-login-manager')
 source=('meo-session.conf')
-sha256sums=('0e533634254bc76e0b090310c7704ee59222cb2164b1999e8a17fd43edce60f1')
+sha256sums=('1a79c04e5b351b827bd1b0319c939de1513864955c43d7fd865369355fd80d13')
 
 # The protected renderer supplies the reviewed Meo main checkout as
 # $srcdir/source. The public product is Meo Login, while PAM, systemd,
