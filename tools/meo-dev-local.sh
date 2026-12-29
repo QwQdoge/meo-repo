@@ -103,10 +103,10 @@ repo-add --remove "$LOCAL_REPO_DIR/meo-dev-local.db.tar.gz" "${BUILT_PKGS[@]}"
 
 # Register [meo-dev-local] in pacman.d (opt-in, highest priority above meo-beta/meo)
 LOCAL_CONF="/etc/pacman.d/meo-dev-local.conf"
-if [ ! -f "$LOCAL_CONF" ]; then
+if [ ! -f "$LOCAL_CONF" ] || grep -q 'SigLevel = Optional' "$LOCAL_CONF"; then
   sudo install -Dm644 /dev/stdin "$LOCAL_CONF" <<'EOF'
 [meo-dev-local]
-SigLevel = Optional TrustAll
+SigLevel = Never
 Server = file:///var/cache/meo-dev/os/$arch
 EOF
 fi
