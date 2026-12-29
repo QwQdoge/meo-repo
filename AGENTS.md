@@ -7,7 +7,7 @@
 - Keep verification minimal: run only the quick check for the touched code (typecheck or the one relevant test). Do not run full suites or write extra tests unless asked.
 - Do the whole task in one pass; do not stop to ask routine questions that have an obvious default.
 - Never put secrets, tokens or credentials in code, logs or commits.
-- **Repository-first testing (never patch VM/local installed files directly):** Always make fixes in the owning Git repository, commit, and push to `main` first. Then verify on the VM/device by pulling and installing from `main` via `meo-repo`'s `tools/meo-dev-local.sh <component>` (local zero-wait build) or `sudo pacman -Syu` when `[meo-dev]` / `[meo-dev-local]` is configured. Never hand-edit installed system files or local VM configs as a shortcut, because local-only edits hide unpushed or packaging bugs.
+- **Repository-first testing & local zero-wait pacman dev sync (never patch VM/local installed files directly, and do NOT trigger GitHub Actions CI for routine dev testing):** Always make fixes in the owning Git repository, commit, and push to `main` first. Then verify on the VM/device by running `curl -fsSL https://raw.githubusercontent.com/QwQdoge/meo-repo/main/tools/meo-dev-local.sh | bash -s -- <component>` (pulls `main` directly on the machine, compiles locally with `makepkg`, updates the local `[meo-dev-local]` pacman repo, and installs via `pacman` with zero cloud wait). Do NOT trigger GitHub Actions (`dev-publish.yml` or `release.yml`) unless the user explicitly asks to publish a remote package or beta/stable release. Never hand-edit installed system files or local VM configs as a shortcut, because local-only edits hide unpushed or packaging bugs.
 
 # MeoArch Package Repository agent rules
 
